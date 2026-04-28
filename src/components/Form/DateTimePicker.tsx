@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { format, addDays, startOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, isSameMonth } from 'date-fns';
-import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock } from 'lucide-react';
+import { format, addDays, addMonths, subMonths, startOfWeek, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, isSameMonth } from 'date-fns';
+import { ChevronLeft, ChevronRight, ChevronDown, Calendar as CalendarIcon, Clock } from 'lucide-react';
 import clsx from 'clsx';
 
 interface DateTimePickerProps {
@@ -91,6 +91,7 @@ export function DateTimePicker({ value, onChange }: DateTimePickerProps) {
           className="w-full flex items-center justify-between bg-[#1e1e1e] border border-[#333] hover:border-[var(--accent-lime)] outline-none rounded-lg p-3 text-white transition-all font-mono text-sm"
         >
           <span>{format(new Date(value), 'MMM dd, yyyy')}</span>
+          <ChevronDown size={14} className={clsx("text-[#888] transition-transform", isOpen === 'date' && "rotate-180 text-[var(--accent-lime)]")} />
         </button>
       </div>
 
@@ -106,6 +107,7 @@ export function DateTimePicker({ value, onChange }: DateTimePickerProps) {
           className="w-full flex items-center justify-between bg-[#1e1e1e] border border-[#333] hover:border-[var(--accent-cyan)] outline-none rounded-lg p-3 text-white transition-all font-mono text-sm"
         >
           <span>{hours}:{minutes}</span>
+          <ChevronDown size={14} className={clsx("text-[#888] transition-transform", isOpen === 'time' && "rotate-180 text-[var(--accent-cyan)]")} />
         </button>
       </div>
 
@@ -113,19 +115,19 @@ export function DateTimePicker({ value, onChange }: DateTimePickerProps) {
       {isOpen === 'date' && (
         <div className="absolute top-[80px] left-0 w-[300px] bg-[#1a1a1a] border border-[#333] shadow-[0_10px_40px_rgba(0,0,0,0.8)] rounded-xl z-50 p-4">
           <div className="flex justify-between items-center mb-4">
-            <button 
+            <button
               type="button"
-              onClick={() => setViewDate(subMonths(viewDate))}
+              onClick={() => setViewDate(subMonths(viewDate, 1))}
               className="p-1 hover:bg-[#333] rounded text-[#a0a0a0] hover:text-white"
             >
               <ChevronLeft size={18} />
             </button>
-            <div className="font-bold font-display uppercase tracking-wider text-sm">
+            <div className="font-bold font-display uppercase tracking-wider text-sm text-white">
               {format(viewDate, 'MMMM yyyy')}
             </div>
-            <button 
+            <button
               type="button"
-              onClick={() => setViewDate(addMonths(viewDate))}
+              onClick={() => setViewDate(addMonths(viewDate, 1))}
               className="p-1 hover:bg-[#333] rounded text-[#a0a0a0] hover:text-white"
             >
               <ChevronRight size={18} />
@@ -134,7 +136,7 @@ export function DateTimePicker({ value, onChange }: DateTimePickerProps) {
           
           <div className="grid grid-cols-7 gap-1 text-center mb-2">
             {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-              <div key={i} className="text-[10px] text-[#555] font-bold">{d}</div>
+              <div key={i} className="text-[10px] text-[#888] font-bold tracking-widest">{d}</div>
             ))}
           </div>
           
@@ -153,7 +155,7 @@ export function DateTimePicker({ value, onChange }: DateTimePickerProps) {
                     "p-2 text-xs rounded-lg transition-all font-mono flex items-center justify-center aspect-square",
                     isSelected ? "bg-[var(--accent-lime)] text-black font-bold scale-110 shadow-[0_0_10px_var(--accent-lime)]" :
                     isToday ? "border border-[var(--accent-lime)] text-white" :
-                    isCurrentMonth ? "text-white hover:bg-[#333]" : "text-[#444] hover:text-[#888]"
+                    isCurrentMonth ? "text-white hover:bg-[#333]" : "text-[#666] hover:text-[#aaa]"
                   )}
                 >
                   {format(day, 'd')}
@@ -178,7 +180,7 @@ export function DateTimePicker({ value, onChange }: DateTimePickerProps) {
               onBlur={() => setHours(h => h.padStart(2, '0'))}
               className="w-20 bg-[#141414] border-b-2 border-transparent focus:border-[var(--accent-cyan)] outline-none text-center rounded p-2 text-white tabular-nums"
             />
-            <span className="text-[#555] pb-2">:</span>
+            <span className="text-[#888] pb-2">:</span>
             <input
               type="text"
               inputMode="numeric"
@@ -193,16 +195,4 @@ export function DateTimePicker({ value, onChange }: DateTimePickerProps) {
       )}
     </div>
   );
-}
-
-// Helpers missing from date-fns imports
-function addMonths(date: Date) {
-  const d = new Date(date);
-  d.setMonth(d.getMonth() + 1);
-  return d;
-}
-function subMonths(date: Date) {
-  const d = new Date(date);
-  d.setMonth(d.getMonth() - 1);
-  return d;
 }

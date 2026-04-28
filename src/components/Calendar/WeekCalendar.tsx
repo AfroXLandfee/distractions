@@ -49,7 +49,7 @@ export function WeekCalendar({ currentDate, distractions, onDistractionClick }: 
                 </span>
                 <span className={clsx(
                   "text-xl font-display mt-1",
-                  isToday ? "font-bold" : "font-normal text-white"
+                  isToday ? "font-bold text-black" : "font-normal text-white"
                 )}>
                   {format(day, 'd')}
                 </span>
@@ -70,7 +70,7 @@ export function WeekCalendar({ currentDate, distractions, onDistractionClick }: 
             {hours.map(hour => (
               <div 
                 key={hour}
-                className="absolute w-full text-right pr-2 text-[10px] text-[#555] font-mono -translate-y-1/2"
+                className="absolute w-full text-right pr-2 text-[10px] text-[#888] font-mono -translate-y-1/2"
                 style={{ top: `${(hour * 60) / 1440 * 100}%` }}
               >
                 {hour === 0 ? '' : `${hour.toString().padStart(2, '0')}:00`}
@@ -106,19 +106,69 @@ export function WeekCalendar({ currentDate, distractions, onDistractionClick }: 
                     className="col-span-1 border-r border-[#1a1a1a] last:border-r-0 relative grid"
                     style={{ gridTemplateRows: 'repeat(1440, minmax(1px, 1fr))' }}
                   >
-                    {/* Faint Working Hours Overlay */}
-                    {settings && settings.workingDays.includes(day.getDay()) && (
-                      <div 
-                        className="absolute w-full pointer-events-none z-0"
-                        style={{ 
-                          top: `${(settings.workingHoursStart * 60) / 1440 * 100}%`,
-                          height: `${((settings.workingHoursEnd - settings.workingHoursStart) * 60) / 1440 * 100}%`,
-                          backgroundColor: 'rgba(204, 255, 0, 0.05)',
-                          borderTop: '1px solid rgba(204, 255, 0, 0.1)',
-                          borderBottom: '1px solid rgba(204, 255, 0, 0.1)'
-                        }}
-                      />
-                    )}
+                    {/* Working Hours "Shift Tape" — per-day band marking the configured workday.
+                        Uses grid placement (same system as CalendarBlock) because absolute positioning
+                        with percentages doesn't resolve correctly here: the day column is auto-placed
+                        in a single row of the outer 1440-row grid, so its containing-block height is
+                        ~1px and percent values collapse. */}
+                    {settings && settings.workingDays.includes(day.getDay()) && (() => {
+                      const startRow = settings.workingHoursStart * 60 + 1;
+                      const endRow = settings.workingHoursEnd * 60 + 1;
+                      const span = endRow - startRow;
+                      const fmt = (h: number) => `${h.toString().padStart(2, '0')}:00`;
+                      return (
+                        <>
+                          {/* Hairline bookend at start hour */}
+                          <div
+                            className="pointer-events-none self-start"
+                            style={{
+                              gridRowStart: startRow,
+                              gridRowEnd: `span 1`,
+                              height: '1px',
+                              backgroundColor: 'rgba(204, 255, 0, 0.22)',
+                            }}
+                          />
+                          {/* Hairline bookend at end hour */}
+                          <div
+                            className="pointer-events-none self-start"
+                            style={{
+                              gridRowStart: endRow,
+                              gridRowEnd: `span 1`,
+                              height: '1px',
+                              backgroundColor: 'rgba(204, 255, 0, 0.22)',
+                            }}
+                          />
+                          {/* Shift tape: filled band + left stripe + start/end labels */}
+                          <div
+                            className="pointer-events-none mx-1 rounded-md overflow-hidden relative flex flex-col justify-between"
+                            style={{
+                              gridRowStart: startRow,
+                              gridRowEnd: `span ${span}`,
+                              backgroundColor: 'rgba(204, 255, 0, 0.08)',
+                              borderTop: '1px solid rgba(204, 255, 0, 0.4)',
+                              borderBottom: '1px solid rgba(204, 255, 0, 0.4)',
+                            }}
+                          >
+                            <div
+                              className="absolute left-0 top-0 bottom-0"
+                              style={{ width: '3px', backgroundColor: 'rgba(204, 255, 0, 0.55)' }}
+                            />
+                            <span
+                              className="px-2 pt-1 text-[9px] font-mono font-bold tracking-wider uppercase leading-none"
+                              style={{ color: 'rgba(204, 255, 0, 0.75)', paddingLeft: '8px' }}
+                            >
+                              {fmt(settings.workingHoursStart)}
+                            </span>
+                            <span
+                              className="px-2 pb-1 text-[9px] font-mono font-bold tracking-wider uppercase leading-none"
+                              style={{ color: 'rgba(204, 255, 0, 0.75)', paddingLeft: '8px' }}
+                            >
+                              {fmt(settings.workingHoursEnd)}
+                            </span>
+                          </div>
+                        </>
+                      );
+                    })()}
 
                     {dayDistractions.map(distraction => (
                       <CalendarBlock 

@@ -71,7 +71,7 @@ export function LogDistractionForm({ onClose }: LogDistractionFormProps) {
                 value={who}
                 onChange={(e) => setWho(e.target.value)}
                 placeholder="Name or App..."
-                className="w-full bg-[#1e1e1e] border border-[#333] focus:border-[var(--accent-cyan)] focus:ring-1 focus:ring-[var(--accent-cyan)] outline-none rounded-lg p-3 text-white transition-all font-mono text-sm placeholder-[#555]"
+                className="w-full bg-[#1e1e1e] border border-[#333] focus:border-[var(--accent-cyan)] focus:ring-1 focus:ring-[var(--accent-cyan)] outline-none rounded-lg p-3 text-white transition-all font-mono text-sm placeholder-[#888]"
               />
             </div>
 
@@ -86,7 +86,7 @@ export function LogDistractionForm({ onClose }: LogDistractionFormProps) {
                 onChange={(e) => setWhy(e.target.value)}
                 placeholder="Reason for distraction..."
                 rows={3}
-                className="w-full bg-[#1e1e1e] border border-[#333] focus:border-[var(--accent-pink)] focus:ring-1 focus:ring-[var(--accent-pink)] outline-none rounded-lg p-3 text-white transition-all font-mono text-sm placeholder-[#555] resize-none"
+                className="w-full bg-[#1e1e1e] border border-[#333] focus:border-[var(--accent-pink)] focus:ring-1 focus:ring-[var(--accent-pink)] outline-none rounded-lg p-3 text-white transition-all font-mono text-sm placeholder-[#888] resize-none"
               />
             </div>
 
@@ -115,7 +115,7 @@ export function LogDistractionForm({ onClose }: LogDistractionFormProps) {
                   onChange={(e) => setDuration(e.target.value)}
                   className="w-full bg-[#1e1e1e] border border-[#333] focus:border-[var(--accent-orange)] focus:ring-1 focus:ring-[var(--accent-orange)] outline-none rounded-lg p-3 text-white transition-all font-mono text-sm pr-12"
                 />
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#555] font-mono text-sm">
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#888] font-mono text-sm">
                   min
                 </span>
               </div>

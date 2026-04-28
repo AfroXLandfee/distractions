@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Save, Settings as SettingsIcon } from 'lucide-react';
+import { X, Save, Settings as SettingsIcon, ChevronDown } from 'lucide-react';
 import { db } from '../../db/database';
 import { useLiveQuery } from 'dexie-react-hooks';
 
@@ -103,12 +103,12 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
                 Working Hours
               </label>
               <div className="flex items-center gap-4">
-                <div className="flex-1 bg-[#1a1a1a] border border-[#333] rounded-lg p-2 focus-within:border-[var(--accent-lime)] transition-colors">
+                <div className="flex-1 bg-[#1a1a1a] border border-[#333] rounded-lg p-2 focus-within:border-[var(--accent-lime)] transition-colors relative">
                   <label className="text-[10px] uppercase text-[#a0a0a0] font-bold px-2">Start</label>
-                  <select 
+                  <select
                     value={startHour}
                     onChange={(e) => setStartHour(Number(e.target.value))}
-                    className="w-full bg-transparent text-white font-mono p-2 outline-none appearance-none cursor-pointer"
+                    className="w-full bg-transparent text-white font-mono p-2 pr-8 outline-none appearance-none cursor-pointer"
                   >
                     {Array.from({ length: 24 }).map((_, i) => (
                       <option key={i} value={i} className="bg-[#141414]">
@@ -116,16 +116,17 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
                       </option>
                     ))}
                   </select>
+                  <ChevronDown size={14} className="absolute right-3 bottom-4 text-[#888] pointer-events-none" />
                 </div>
-                
-                <span className="text-[#555] font-mono">to</span>
-                
-                <div className="flex-1 bg-[#1a1a1a] border border-[#333] rounded-lg p-2 focus-within:border-[var(--accent-lime)] transition-colors">
+
+                <span className="text-[#888] font-mono">to</span>
+
+                <div className="flex-1 bg-[#1a1a1a] border border-[#333] rounded-lg p-2 focus-within:border-[var(--accent-lime)] transition-colors relative">
                   <label className="text-[10px] uppercase text-[#a0a0a0] font-bold px-2">End</label>
-                  <select 
+                  <select
                     value={endHour}
                     onChange={(e) => setEndHour(Number(e.target.value))}
-                    className="w-full bg-transparent text-white font-mono p-2 outline-none appearance-none cursor-pointer"
+                    className="w-full bg-transparent text-white font-mono p-2 pr-8 outline-none appearance-none cursor-pointer"
                   >
                     {Array.from({ length: 24 }).map((_, i) => (
                       <option key={i} value={i} className="bg-[#141414]">
@@ -133,6 +134,7 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
                       </option>
                     ))}
                   </select>
+                  <ChevronDown size={14} className="absolute right-3 bottom-4 text-[#888] pointer-events-none" />
                 </div>
               </div>
             </div>

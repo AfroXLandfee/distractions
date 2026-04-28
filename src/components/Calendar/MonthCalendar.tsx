@@ -58,7 +58,7 @@ export function MonthCalendar({ currentDate, distractions, onDistractionClick }:
                   {format(day, 'd')}
                 </span>
                 {dayDistractions.length > 0 && (
-                  <span className="text-[10px] font-mono text-[#555]">{dayDistractions.length}</span>
+                  <span className="text-[10px] font-mono text-[#888]">{dayDistractions.length}</span>
                 )}
                 {settings && (
                   <DayHeaderStats day={day} distractions={distractions} settings={settings} />

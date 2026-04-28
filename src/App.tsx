@@ -93,7 +93,7 @@ function App() {
             {/* Calendar Controls */}
             <div className="flex justify-between items-center mb-6">
               <div className="flex items-center space-x-6">
-                <h2 className="text-2xl font-display font-bold w-48">
+                <h2 className="text-2xl font-display font-bold min-w-[14rem] whitespace-nowrap">
                   {calendarView === 'day' ? format(currentDate, 'MMMM d, yyyy') : format(currentDate, 'MMMM yyyy')}
                 </h2>
 

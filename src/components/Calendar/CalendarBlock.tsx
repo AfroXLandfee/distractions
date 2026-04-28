@@ -49,7 +49,7 @@ export function CalendarBlock({ distraction, onClick }: CalendarBlockProps) {
           {distraction.who}
         </div>
         {rowSpan > 30 && (
-          <div className="text-[#a0a0a0] text-[10px] leading-tight mt-1 line-clamp-2">
+          <div className="text-white/75 text-[10px] leading-tight mt-1 line-clamp-2">
             {distraction.why}
           </div>
         )}
@@ -61,7 +61,7 @@ export function CalendarBlock({ distraction, onClick }: CalendarBlockProps) {
           {format(distraction.when, 'MMM d, HH:mm')}
         </div>
         <div className="font-bold text-white mb-1">{distraction.who}</div>
-        <div className="text-[#a0a0a0] text-xs">{distraction.why}</div>
+        <div className="text-white/80 text-xs">{distraction.why}</div>
       </div>
     </div>
   );

@@ -80,31 +80,31 @@ export function DayHeaderStats({ day, distractions, settings }: DayHeaderStatsPr
       </div>
       
       {!stats.hasStarted ? (
-        <div className="text-xs font-mono text-[#555] text-center py-2">
+        <div className="text-xs font-mono text-[#888] text-center py-2">
           Workday hasn't started yet
         </div>
       ) : (
         <div className="space-y-3">
           <div>
             <div className="flex justify-between text-xs mb-1 font-mono">
-              <span className="text-white">Free time</span>
-              <span className="text-[var(--accent-lime)]">{stats.freePercent}%</span>
+              <span className="text-white uppercase tracking-wider">Signal</span>
+              <span className="text-[var(--accent-lime)] tabular-nums">{stats.freePercent}%</span>
             </div>
             <div className="w-full h-1.5 bg-[#222] rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-[var(--accent-lime)]" 
+              <div
+                className="h-full bg-[var(--accent-lime)]"
                 style={{ width: `${stats.freePercent}%` }}
               ></div>
             </div>
           </div>
           <div>
             <div className="flex justify-between text-xs mb-1 font-mono">
-              <span className="text-white">Distracted</span>
-              <span className="text-[var(--accent-pink)]">{stats.distractionPercent}%</span>
+              <span className="text-white uppercase tracking-wider">Noise</span>
+              <span className="text-[var(--accent-pink)] tabular-nums">{stats.distractionPercent}%</span>
             </div>
             <div className="w-full h-1.5 bg-[#222] rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-[var(--accent-pink)]" 
+              <div
+                className="h-full bg-[var(--accent-pink)]"
                 style={{ width: `${stats.distractionPercent}%` }}
               ></div>
             </div>

@@ -41,7 +41,7 @@ export function DayCalendar({ currentDate, distractions, onDistractionClick }: D
             {hours.map(hour => (
               <div 
                 key={hour}
-                className="absolute w-full text-right pr-2 text-[10px] text-[#555] font-mono -translate-y-1/2"
+                className="absolute w-full text-right pr-2 text-[10px] text-[#888] font-mono -translate-y-1/2"
                 style={{ top: `${(hour * 60) / 1440 * 100}%` }}
               >
                 {hour === 0 ? '' : `${hour.toString().padStart(2, '0')}:00`}
@@ -71,16 +71,15 @@ export function DayCalendar({ currentDate, distractions, onDistractionClick }: D
                 className="col-span-1 relative grid"
                 style={{ gridTemplateRows: 'repeat(1440, minmax(1px, 1fr))' }}
               >
-                {/* Faint Working Hours Overlay */}
+                {/* Working Hours Box — visualises noise as fill within signal */}
                 {settings && settings.workingDays.includes(currentDate.getDay()) && (
-                  <div 
-                    className="absolute w-full pointer-events-none z-0"
-                    style={{ 
+                  <div
+                    className="absolute left-1 right-1 pointer-events-none z-0 rounded-md"
+                    style={{
                       top: `${(settings.workingHoursStart * 60) / 1440 * 100}%`,
                       height: `${((settings.workingHoursEnd - settings.workingHoursStart) * 60) / 1440 * 100}%`,
-                      backgroundColor: 'rgba(204, 255, 0, 0.05)',
-                      borderTop: '1px solid rgba(204, 255, 0, 0.1)',
-                      borderBottom: '1px solid rgba(204, 255, 0, 0.1)'
+                      backgroundColor: 'rgba(204, 255, 0, 0.04)',
+                      border: '1px dashed rgba(204, 255, 0, 0.22)',
                     }}
                   />
                 )}
