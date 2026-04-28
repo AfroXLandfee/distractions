@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { startOfWeek, endOfWeek, eachDayOfInterval, format, isSameDay, startOfMonth, endOfMonth } from 'date-fns';
+import { startOfWeek, endOfWeek, eachDayOfInterval, format, isSameDay } from 'date-fns';
 import { BarChart, Activity, Info } from 'lucide-react';
 import type { Distraction } from '../../db/database';
 import { db } from '../../db/database';
@@ -60,7 +60,6 @@ export function DashboardView({ distractions, currentDate }: DashboardViewProps)
   }, [distractions, daysInWeek, settings]);
 
   const signalPercent = Math.round((signalToNoise.signal / signalToNoise.total) * 100) || 0;
-  const noisePercent = Math.round((signalToNoise.noise / signalToNoise.total) * 100) || 0;
 
   return (
     <div className="flex flex-col flex-1 min-h-0 bg-[#0a0a0a] rounded-xl border border-[#222] overflow-hidden shadow-2xl p-8 space-y-12 overflow-y-auto custom-scrollbar">
