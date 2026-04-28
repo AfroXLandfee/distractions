@@ -1,7 +1,9 @@
 import { useMemo } from 'react';
 import { startOfWeek, addDays, format, isSameDay } from 'date-fns';
-import type { Distraction } from '../../db/database';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db, type Distraction } from '../../db/database';
 import { CalendarBlock } from './CalendarBlock';
+import { DayHeaderStats } from './DayHeaderStats';
 import clsx from 'clsx';
 
 interface WeekCalendarProps {
@@ -11,6 +13,7 @@ interface WeekCalendarProps {
 }
 
 export function WeekCalendar({ currentDate, distractions, onDistractionClick }: WeekCalendarProps) {
+  const settings = useLiveQuery(() => db.settings.get('global'));
   // Generate the 7 days of the current week (starting Monday)
   const weekStart = startOfWeek(currentDate, { weekStartsOn: 1 });
   
@@ -37,8 +40,8 @@ export function WeekCalendar({ currentDate, distractions, onDistractionClick }: 
               <div 
                 key={i} 
                 className={clsx(
-                  "p-3 text-center border-r border-[#222] last:border-r-0 flex flex-col items-center justify-center",
-                  isToday ? "bg-[var(--accent-lime)] text-black" : "text-[#a0a0a0]"
+                  "p-3 text-center border-r border-[#222] last:border-r-0 flex flex-col items-center justify-center relative group cursor-default transition-colors",
+                  isToday ? "bg-[var(--accent-lime)] text-black" : "text-[#a0a0a0] hover:bg-[#1a1a1a]"
                 )}
               >
                 <span className="text-[10px] uppercase tracking-widest font-bold">
@@ -50,6 +53,9 @@ export function WeekCalendar({ currentDate, distractions, onDistractionClick }: 
                 )}>
                   {format(day, 'd')}
                 </span>
+                {settings && (
+                  <DayHeaderStats day={day} distractions={distractions} settings={settings} />
+                )}
               </div>
             );
           })}
@@ -100,6 +106,20 @@ export function WeekCalendar({ currentDate, distractions, onDistractionClick }: 
                     className="col-span-1 border-r border-[#1a1a1a] last:border-r-0 relative grid"
                     style={{ gridTemplateRows: 'repeat(1440, minmax(1px, 1fr))' }}
                   >
+                    {/* Faint Working Hours Overlay */}
+                    {settings && settings.workingDays.includes(day.getDay()) && (
+                      <div 
+                        className="absolute w-full pointer-events-none z-0"
+                        style={{ 
+                          top: `${(settings.workingHoursStart * 60) / 1440 * 100}%`,
+                          height: `${((settings.workingHoursEnd - settings.workingHoursStart) * 60) / 1440 * 100}%`,
+                          backgroundColor: 'rgba(204, 255, 0, 0.05)',
+                          borderTop: '1px solid rgba(204, 255, 0, 0.1)',
+                          borderBottom: '1px solid rgba(204, 255, 0, 0.1)'
+                        }}
+                      />
+                    )}
+
                     {dayDistractions.map(distraction => (
                       <CalendarBlock 
                         key={distraction.id}

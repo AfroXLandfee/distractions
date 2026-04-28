@@ -1,6 +1,8 @@
 import { format, isSameDay } from 'date-fns';
-import type { Distraction } from '../../db/database';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db, type Distraction } from '../../db/database';
 import { CalendarBlock } from './CalendarBlock';
+import { DayHeaderStats } from './DayHeaderStats';
 
 interface DayCalendarProps {
   currentDate: Date;
@@ -9,6 +11,7 @@ interface DayCalendarProps {
 }
 
 export function DayCalendar({ currentDate, distractions, onDistractionClick }: DayCalendarProps) {
+  const settings = useLiveQuery(() => db.settings.get('global'));
   const hours = Array.from({ length: 24 }).map((_, i) => i);
   const dayDistractions = distractions.filter(d => isSameDay(d.when, currentDate));
 
@@ -17,13 +20,16 @@ export function DayCalendar({ currentDate, distractions, onDistractionClick }: D
       {/* Header: Selected day */}
       <div className="flex border-b border-[#222] bg-[#141414]">
         <div className="w-16 shrink-0 border-r border-[#222]"></div>
-        <div className="flex-1 p-3 text-center bg-[var(--accent-lime)] text-black flex flex-col items-center justify-center">
+        <div className="flex-1 p-3 text-center bg-[var(--accent-lime)] text-black flex flex-col items-center justify-center relative group">
           <span className="text-[10px] uppercase tracking-widest font-bold">
             {format(currentDate, 'EEEE')}
           </span>
           <span className="text-xl font-display font-bold mt-1">
             {format(currentDate, 'MMMM d, yyyy')}
           </span>
+          {settings && (
+            <DayHeaderStats day={currentDate} distractions={distractions} settings={settings} />
+          )}
         </div>
       </div>
 
@@ -65,6 +71,20 @@ export function DayCalendar({ currentDate, distractions, onDistractionClick }: D
                 className="col-span-1 relative grid"
                 style={{ gridTemplateRows: 'repeat(1440, minmax(1px, 1fr))' }}
               >
+                {/* Faint Working Hours Overlay */}
+                {settings && settings.workingDays.includes(currentDate.getDay()) && (
+                  <div 
+                    className="absolute w-full pointer-events-none z-0"
+                    style={{ 
+                      top: `${(settings.workingHoursStart * 60) / 1440 * 100}%`,
+                      height: `${((settings.workingHoursEnd - settings.workingHoursStart) * 60) / 1440 * 100}%`,
+                      backgroundColor: 'rgba(204, 255, 0, 0.05)',
+                      borderTop: '1px solid rgba(204, 255, 0, 0.1)',
+                      borderBottom: '1px solid rgba(204, 255, 0, 0.1)'
+                    }}
+                  />
+                )}
+
                 {dayDistractions.map(distraction => (
                   <CalendarBlock 
                     key={distraction.id}

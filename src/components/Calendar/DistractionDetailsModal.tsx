@@ -49,7 +49,7 @@ export function DistractionDetailsModal({ distraction, onClose }: DistractionDet
                 <AlertCircle size={14} style={{ color: distraction.color }} />
                 <span>Reason</span>
               </label>
-              <div className="text-sm text-white font-mono leading-relaxed whitespace-pre-wrap">
+              <div className="text-sm text-white font-mono leading-relaxed whitespace-pre-wrap break-words break-all overflow-y-auto max-h-48 custom-scrollbar">
                 {distraction.why}
               </div>
             </div>
