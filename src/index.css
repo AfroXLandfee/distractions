@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-base: #0a0a0a;
+    --bg-surface: #141414;
+    --bg-surface-elevated: #1e1e1e;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --text-muted: #555555;
+    
+    --border-light: #222222;
+    --border-focus: #444444;
+
+    /* Neon Accents */
+    --accent-lime: #ccff00;
+    --accent-pink: #ff0055;
+    --accent-cyan: #00e5ff;
+    --accent-purple: #b000ff;
+    --accent-orange: #ff5500;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Syne', sans-serif;
+  }
+
+  /* Custom Scrollbar for aesthetic */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-base); 
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-light); 
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-focus); 
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  .font-display {
+    font-family: 'Syne', sans-serif;
+  }
+}
